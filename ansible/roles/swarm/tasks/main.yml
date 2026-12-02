@@ -1,0 +1,8 @@
+---
+- name: Configure Swarm Manager
+  ansible.builtin.import_tasks: manager.yml
+  when: swarm_role_stage == "manager"
+
+- name: Configure Swarm Workers
+  ansible.builtin.import_tasks: workers.yml
+  when: swarm_role_stage == "workers"

@@ -1,0 +1,9 @@
+---
+- name: Join Workers to Docker Swarm
+  community.docker.docker_swarm:
+    state: join
+    join_token: "{{ hostvars[groups['manager'][0]]['swarm_worker_token']['stdout'] }}"
+    remote_addrs:
+      - "{{ swarm_manager_address }}:{{ swarm_manager_port }}"
+    advertise_addr: "{{ ansible_host }}"
+  no_log: true

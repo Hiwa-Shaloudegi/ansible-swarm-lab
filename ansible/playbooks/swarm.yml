@@ -1,0 +1,17 @@
+---
+- name: Initialize Docker Swarm Manager
+  hosts: manager
+  become: true
+
+  roles:
+    - role: swarm
+      swarm_role_stage: manager
+
+
+- name: Join Workers to Docker Swarm
+  hosts: workers
+  become: true
+
+  roles:
+    - role: swarm
+      swarm_role_stage: workers

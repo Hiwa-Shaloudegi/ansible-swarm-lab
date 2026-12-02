@@ -1,0 +1,12 @@
+---
+- name: Initialize Docker Swarm Manager
+  community.docker.docker_swarm:
+    state: present
+    advertise_addr: "{{ swarm_manager_address }}"
+
+- name: Get Worker Join Token
+  ansible.builtin.command:
+    cmd: docker swarm join-token -q worker
+  register: swarm_worker_token
+  changed_when: false
+  no_log: true

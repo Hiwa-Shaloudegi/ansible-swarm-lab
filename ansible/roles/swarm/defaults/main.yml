@@ -1,0 +1,3 @@
+---
+swarm_manager_group: manager
+swarm_worker_group: workers

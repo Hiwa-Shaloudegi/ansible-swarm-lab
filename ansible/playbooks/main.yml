@@ -1,0 +1,6 @@
+---
+- name: Configure Docker on Swarm Nodes
+  ansible.builtin.import_playbook: docker.yml
+
+- name: Configure Docker Swarm Cluster
+  ansible.builtin.import_playbook: swarm.yml
