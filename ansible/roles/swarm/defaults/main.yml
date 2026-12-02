@@ -1,3 +1,5 @@
 ---
 swarm_manager_group: manager
 swarm_worker_group: workers
+
+swarm_manager_availability: drain  # 'drain' | 'active' | 'pause' 

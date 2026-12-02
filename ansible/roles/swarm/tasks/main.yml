@@ -6,3 +6,9 @@
 - name: Configure Swarm Workers
   ansible.builtin.import_tasks: workers.yml
   when: swarm_role_stage == "workers"
+
+- name: Configure Manager Availability
+  community.docker.docker_node:
+    hostname: "{{ inventory_hostname }}"
+    availability: "{{ swarm_manager_availability }}"
+  when: swarm_role_stage == "manager"

@@ -2,7 +2,7 @@
 web_service_name: demo-web
 web_service_image: traefik/whoami:v1.12.0
 
-web_service_replicas: 3
+web_service_replicas: 5
 
 web_service_published_port: 8080
 web_service_target_port: 80
