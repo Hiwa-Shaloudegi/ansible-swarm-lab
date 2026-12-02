@@ -1,0 +1,7 @@
+---
+- name: Install Docker on Swarm Nodes
+  hosts: swarm_nodes
+  become: true
+
+  roles:
+    - docker
