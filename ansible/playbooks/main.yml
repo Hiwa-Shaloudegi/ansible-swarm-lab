@@ -4,3 +4,6 @@
 
 - name: Configure Docker Swarm Cluster
   ansible.builtin.import_playbook: swarm.yml
+
+- name: Deploy Web Application
+  ansible.builtin.import_playbook: web.yml

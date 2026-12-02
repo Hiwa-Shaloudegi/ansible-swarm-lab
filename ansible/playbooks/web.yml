@@ -1,0 +1,7 @@
+---
+- name: Deploy Web Application
+  hosts: manager
+  become: true
+
+  roles:
+    - web

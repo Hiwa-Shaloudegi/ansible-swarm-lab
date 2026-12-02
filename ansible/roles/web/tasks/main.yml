@@ -1,0 +1,12 @@
+---
+- name: Deploy Web Service
+  community.docker.docker_swarm_service:
+    name: "{{ web_service_name }}"
+    image: "{{ web_service_image }}"
+    state: present
+    replicas: "{{ web_service_replicas }}"
+    publish:
+      - published_port: "{{ web_service_published_port }}"
+        target_port: "{{ web_service_target_port }}"
+        protocol: tcp
+        mode: ingress
